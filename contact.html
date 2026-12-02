@@ -48,9 +48,12 @@
 
     <div class="contact-form">
       <h2>Send us a message</h2>
-      <form action="#" method="post">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required />
+      <form action="#" method="post" onsubmit="return validateForm()">
+        <label for="first-name">First Name:</label>
+        <input type="text" id="first-name" name="first-name" required />
+
+        <label for="last-name">Last Name:</label>
+        <input type="text" id="last-name" name="last-name" required />  
 
         <label for="email">Email:</label>
         <input type="email" id="email" name="email" required />
@@ -92,6 +95,6 @@
     </div>
 
 </footer>
-
+  <script src="script.js"></script>
   </body>
 </html>
