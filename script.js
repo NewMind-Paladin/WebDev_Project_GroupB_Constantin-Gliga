@@ -1,40 +1,86 @@
+function showError(field, message) {
+	let error = document.getElementById(field.id + '-error');
+
+	if (error === null) {
+		error = document.createElement('small');
+		error.id = field.id + '-error';
+		error.className = 'validation-message';
+		field.insertAdjacentElement('afterend', error);
+	}
+
+	error.textContent = message;
+	field.classList.add('invalid');
+}
+
+function clearError(field) {
+	const error = document.getElementById(field.id + '-error');
+
+	if (error !== null) {
+		error.remove();
+	}
+
+	field.classList.remove('invalid');
+}
+
+function checkField(field) {
+	const value = field.value.trim();
+
+	if (value === '') {
+		showError(field, 'This field is required.');
+		return false;
+	}
+
+	if (field.id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+		showError(field, 'Please enter a valid email address.');
+		return false;
+	}
+
+	if (field.id === 'telephone') {
+		const phoneDigits = value.replace(/\D/g, '');
+
+		if (!/^\+?[0-9\s()-]{7,20}$/.test(value) || phoneDigits.length < 7) {
+			showError(field, 'Please enter a valid phone number.');
+			return false;
+		}
+	}
+
+	if (field.id === 'message' && value.length < 10) {
+		showError(field, 'Your message must contain at least 10 characters.');
+		return false;
+	}
+
+	clearError(field);
+	return true;
+}
+
 function validateForm() {
-	const firstName = document.getElementById('first-name').value;
-	const lastName = document.getElementById('last-name').value;
-	const email = document.getElementById('email').value;
-	const message = document.getElementById('message').value;
+	const fields = document.querySelectorAll('.contact-form input, .contact-form textarea');
+	let formIsValid = true;
 
-	if (firstName == '') {
-		alert('Please enter your first name.');
-		document.getElementById('first-name').focus();
+	fields.forEach((field) => {
+		if (!checkField(field)) {
+			formIsValid = false;
+		}
+	});
+
+	if (!formIsValid) {
+		document.querySelector('.invalid').focus();
 		return false;
 	}
 
-	if (lastName == '') {
-		alert('Please enter your last name.');
-		document.getElementById('last-name').focus();
-		return false;
-	}
-
-	if (email == '') {
-		alert('Please enter your email.');
-		document.getElementById('email').focus();
-		return false;
-	}
-
-	if (email.indexOf('@') == -1) {
-		alert('Please enter a valid email.');
-		document.getElementById('email').focus();
-		return false;
-	}
-
-	if (message == '') {
-		alert('Please enter a message.');
-		document.getElementById('message').focus();
-		return false;
-	}
-
-	alert('Thank you! Your message has been sent.');
-	document.getElementById('contact-form').reset();
+	document.querySelector('.contact-form form').reset();
+	fields.forEach(clearError);
 	return false;
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+	const fields = document.querySelectorAll('.contact-form input, .contact-form textarea');
+
+	fields.forEach((field) => {
+		field.addEventListener('input', () => {
+			if (field.classList.contains('invalid')) {
+				checkField(field);
+			}
+		});
+	});
+});

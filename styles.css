@@ -304,6 +304,19 @@ picture {
     border-color: #2f72e7;
 }
 
+.contact-form input.invalid,
+.contact-form textarea.invalid {
+    border: 2px solid #dc2626;
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.55);
+}
+
+.validation-message {
+    display: block;
+    margin-top: 5px;
+    color: #b91c1c;
+    font-size: 0.875rem;
+}
+
 .contact-form textarea {
     resize: vertical;
 }
